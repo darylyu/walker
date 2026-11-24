@@ -2,14 +2,11 @@
 walker
 ===============================
 
-.. image:: https://badge.fury.io/py/walker.png
-    :target: http://badge.fury.io/py/walker
+.. image:: https://img.shields.io/pypi/v/walker.svg
+    :target: https://pypi.org/project/walker/
 
-.. image:: https://travis-ci.org/darylyu/walker.png?branch=master
-        :target: https://travis-ci.org/darylyu/walker
-
-.. image:: https://pypip.in/d/walker/badge.png
-        :target: https://pypi.python.org/pypi/walker
+.. image:: https://github.com/darylyu/walker/actions/workflows/ci.yml/badge.svg
+    :target: https://github.com/darylyu/walker/actions/workflows/ci.yml
 
 
 Walker executes the same command on multiple directories.
@@ -20,9 +17,13 @@ Walker executes the same command on multiple directories.
 Installation
 ---------------
 
-Walker can be installed from PyPI. ::
+Walker needs Python 3.11 or newer. It can be installed from PyPI. ::
 
     $ pip install walker
+
+Or, to install it as a standalone command-line tool::
+
+    $ pipx install walker   # or: uv tool install walker
 
 Usage
 --------

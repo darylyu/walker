@@ -3,6 +3,14 @@
 History
 -------
 
+Unreleased
+---------------------
+
+* Python 3 support (3.11+); Python 2 is no longer supported.
+* Packaging moved to ``pyproject.toml``.
+* CI moved from Travis CI to GitHub Actions.
+* Added real tests.
+
 0.0.2 (2014-09-13)
 ---------------------
 

@@ -2,6 +2,7 @@
 Usage
 ========
 
-To use walker in a project::
+Run any command inside each immediate child directory of the current
+directory::
 
-    import walker
+    $ walker git status
