@@ -41,3 +41,8 @@ output/*/index.html
 
 # Sphinx
 docs/_build
+# Virtual environments and tool caches
+.venv
+.pytest_cache
+.ruff_cache
+uv.lock

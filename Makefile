@@ -1,11 +1,11 @@
-.PHONY: clean-pyc clean-build docs clean
+.PHONY: help clean clean-build clean-pyc clean-test lint test test-all coverage docs release dist
 
 help:
 	@echo "clean - remove all build, test, coverage and Python artifacts"
 	@echo "clean-build - remove build artifacts"
 	@echo "clean-pyc - remove Python file artifacts"
 	@echo "clean-test - remove test and coverage artifacts"
-	@echo "lint - check style with flake8"
+	@echo "lint - check style with ruff"
 	@echo "test - run tests quickly with the default Python"
 	@echo "test-all - run tests on every Python version with tox"
 	@echo "coverage - check code coverage quickly with the default Python"
@@ -28,37 +28,36 @@ clean-pyc:
 
 clean-test:
 	rm -fr .tox/
+	rm -fr .pytest_cache/
 	rm -f .coverage
 	rm -fr htmlcov/
 
 lint:
-	flake8 walker tests
+	uv run --group dev ruff check .
 
 test:
-	python setup.py test
+	uv run --group dev pytest
 
 test-all:
-	tox
+	uvx --with tox-uv tox
 
 coverage:
-	coverage run --source walker setup.py test
-	coverage report -m
-	coverage html
+	uv run --group dev --with coverage coverage run --source walker -m pytest
+	uv run --with coverage coverage report -m
+	uv run --with coverage coverage html
 	open htmlcov/index.html
 
 docs:
 	rm -f docs/walker.rst
 	rm -f docs/modules.rst
-	sphinx-apidoc -o docs/ walker
+	uv run --group docs sphinx-apidoc -o docs/ walker
 	$(MAKE) -C docs clean
-	$(MAKE) -C docs html
+	$(MAKE) -C docs html SPHINXBUILD="uv run --group docs sphinx-build"
 	open docs/_build/html/index.html
 
-release: clean
-	python setup.py sdist upload
-	python setup.py bdist_wheel upload
+release: dist
+	uv publish
 
 dist: clean
-	python setup.py sdist
-	python setup.py bdist_wheel
+	uv build
 	ls -l dist
