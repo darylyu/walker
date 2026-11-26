@@ -1,0 +1,31 @@
+name: Release
+
+# Publishes to PyPI when a version tag like v0.1.2 is pushed.
+# Uses PyPI Trusted Publishing, so no API token is stored anywhere.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write  # lets PyPI confirm this upload comes from this workflow
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run --group dev ruff check .
+      - run: uv run --group dev pytest
+      - run: uv build
+      - name: Check the tag matches the package version
+        run: |
+          expected="dist/walker-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+          if [ ! -f "$expected" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match the built version:"
+            ls dist
+            exit 1
+          fi
+      - run: uv publish
