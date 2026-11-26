@@ -28,7 +28,7 @@ classifiers = [
 Homepage = "https://github.com/darylyu/walker"
 Documentation = "https://walker.readthedocs.org"
 Issues = "https://github.com/darylyu/walker/issues"
-Changelog = "https://github.com/darylyu/walker/blob/master/HISTORY.rst"
+Changelog = "https://github.com/darylyu/walker/blob/main/HISTORY.rst"
 
 [project.scripts]
 walker = "walker.main:main"
