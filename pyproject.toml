@@ -45,8 +45,6 @@ include = [
     "walker",
     "tests",
     "docs",
-    "AUTHORS.rst",
-    "CONTRIBUTING.rst",
     "HISTORY.rst",
     "README.rst",
 ]
