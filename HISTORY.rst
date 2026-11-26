@@ -3,6 +3,12 @@
 History
 -------
 
+0.1.2 (2026-11-26)
+---------------------
+
+* Releases are now published to PyPI from GitHub Actions.
+* Removed the empty Authors and Contributing pages from the docs.
+
 0.1.1 (2026-11-26)
 ---------------------
 
