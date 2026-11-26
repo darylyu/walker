@@ -30,6 +30,9 @@ Usage
 
 Walker only gets the immediate children of the current directory.
 
+To print the installed version, run ``walker --version``. This only works
+as the first argument; anything after a command is passed to that command.
+
 Here is an example of it showing showing the status of different
 git repositories: ::
 

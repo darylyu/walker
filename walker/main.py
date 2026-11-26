@@ -2,6 +2,8 @@ import os
 import subprocess
 import sys
 
+from walker import __version__
+
 
 def execute_command(target):
     os.chdir(target)
@@ -13,6 +15,10 @@ def execute_command(target):
 
 
 def main():
+    if sys.argv[1:2] == ['--version']:
+        print(f"walker {__version__}")
+        return
+
     base = os.getcwd() + "/"
     targets = None
 

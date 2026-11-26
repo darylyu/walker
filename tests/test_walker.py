@@ -3,7 +3,32 @@
 import os
 import sys
 
-from walker import main
+from walker import __version__, main
+
+
+def test_version_prints_version_and_skips_dirs(tmp_path, monkeypatch, capsys):
+    (tmp_path / "child").mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["walker", "--version"])
+
+    main.main()
+
+    assert capsys.readouterr().out == f"walker {__version__}\n"
+
+
+def test_version_after_command_is_passed_to_command(tmp_path, monkeypatch, capsys):
+    (tmp_path / "child").mkdir()
+    monkeypatch.chdir(tmp_path)
+    script = "import sys; print(sys.argv[1:])"
+    monkeypatch.setattr(
+        sys, "argv", ["walker", sys.executable, "-c", script, "--version"]
+    )
+
+    main.main()
+
+    out = capsys.readouterr().out
+    assert "walker: in " in out
+    assert f"walker {__version__}" not in out
 
 
 def test_runs_command_in_each_child_dir_sorted(tmp_path, monkeypatch, capsys):
