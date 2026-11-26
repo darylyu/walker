@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "walker"
+dynamic = ["version"]
+description = "Walker executes the same command on multiple directories."
+readme = "README.rst"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "D. Yu", email = "dyu+honeypot@fastmail.fm" }]
+requires-python = ">=3.11"
+keywords = ["walker"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://github.com/darylyu/walker"
+Documentation = "https://walker.readthedocs.org"
+Issues = "https://github.com/darylyu/walker/issues"
+Changelog = "https://github.com/darylyu/walker/blob/master/HISTORY.rst"
+
+[project.scripts]
+walker = "walker.main:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+docs = ["sphinx"]
+
+[tool.hatch.version]
+path = "walker/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "walker",
+    "tests",
+    "docs",
+    "AUTHORS.rst",
+    "CONTRIBUTING.rst",
+    "HISTORY.rst",
+    "README.rst",
+]
+exclude = ["docs/_build"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
